@@ -2,7 +2,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
 
 :root {
-    color-scheme: dark;
     --gold: #e8c77a;
     --cream: #f5ead4;
 }
@@ -21,7 +20,7 @@ html, body {
 }
 
 body {
-    font-family: Montserrat, sans-serif;
+    font-family: 'Montserrat', sans-serif;
 }
 
 main {
@@ -30,6 +29,7 @@ main {
     height: 100%;
     min-height: 560px;
     overflow: hidden;
+
     background: radial-gradient(
         ellipse at 72% 48%,
         #15223a 0%,
@@ -37,6 +37,8 @@ main {
         #050816 75%
     );
 }
+
+/* 3D SCENE */
 
 #scene {
     position: absolute;
@@ -48,17 +50,23 @@ main {
     display: block;
     width: 100%;
     height: 100%;
+    touch-action: none;
 }
+
+/* HEADER */
 
 .topbar {
     position: absolute;
     z-index: 3;
+
     top: 28px;
     left: 5.5%;
     right: 5.5%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     letter-spacing: .22em;
     font-size: 10px;
     color: #d7c69d;
@@ -77,12 +85,17 @@ main {
     opacity: .65;
 }
 
+/* MAIN TEXT */
+
 .hero {
     position: absolute;
     z-index: 2;
+
     left: 8%;
     top: 25%;
+
     width: 330px;
+
     pointer-events: none;
     text-shadow: 0 2px 20px #050816;
 }
@@ -97,24 +110,29 @@ main {
 h1 {
     font-family: 'Cormorant Garamond', serif;
     font-weight: 400;
+
     font-size: clamp(64px, 8vw, 104px);
     line-height: .78;
     letter-spacing: -.045em;
+
     margin: 0;
-    color: #f5ead4;
+    color: var(--cream);
 }
 
 h1 em {
-    font-weight: 400;
     color: var(--gold);
+    font-weight: 400;
 }
 
 .subtitle {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
+
     font-size: 19px;
     line-height: 1.35;
+
     color: #d9d5cb;
+
     margin: 28px 0 22px;
     max-width: 290px;
 }
@@ -130,17 +148,23 @@ h1 em {
     font-size: 9px;
     letter-spacing: .12em;
     line-height: 1.8;
+
     color: #aaaeb8;
+
     max-width: 240px;
     margin-top: 17px;
 }
 
+/* BOTTOM CONTROLS */
+
 .bottom {
     position: absolute;
     z-index: 3;
+
     left: 5.5%;
     right: 5.5%;
     bottom: 30px;
+
     display: flex;
     align-items: center;
     gap: 10px;
@@ -154,45 +178,64 @@ h1 em {
 }
 
 button {
-    font: inherit;
+    font-family: 'Montserrat', sans-serif;
     font-size: 9px;
     letter-spacing: .12em;
+
     color: #e8d9b7;
+
     background: #101b2b99;
     border: 1px solid #9b86504d;
     border-radius: 30px;
+
     padding: 11px 15px;
+
     cursor: pointer;
     backdrop-filter: blur(8px);
+
+    transition: .25s;
 }
 
 button:hover {
     background: #27344a;
+    border-color: var(--gold);
+}
+
+button:active {
+    transform: scale(.96);
 }
 
 .signature {
     position: absolute;
     z-index: 3;
+
     right: 5.5%;
     bottom: 9px;
+
     font-size: 7px;
     letter-spacing: .25em;
     color: #697286;
 }
 
+/* LOADING */
+
 #loading {
     position: fixed;
-    z-index: 10;
+    z-index: 100;
     inset: 0;
+
     background: #050816;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 16px;
+
     color: #d7c69d;
     font-size: 11px;
     letter-spacing: .15em;
+
     transition: opacity .5s;
 }
 
@@ -204,9 +247,11 @@ button:hover {
 .loader {
     width: 30px;
     height: 30px;
+
     border: 1px solid #6f603d;
     border-top-color: #f1d48c;
     border-radius: 50%;
+
     animation: spin 1s linear infinite;
 }
 
@@ -216,7 +261,118 @@ button:hover {
     }
 }
 
-@media(max-width:700px) {
+/* VIONA SURPRISE POPUP */
+
+.love-popup {
+    position: fixed;
+    inset: 0;
+
+    z-index: 20;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, .78);
+    backdrop-filter: blur(10px);
+}
+
+.love-popup.show {
+    display: flex;
+    animation: fadeIn .5s ease;
+}
+
+.popup-content {
+    width: min(430px, 100%);
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+
+    background: linear-gradient(
+        145deg,
+        #15243b,
+        #080e1c
+    );
+
+    box-shadow: 0 0 50px #e8c77a33;
+
+    animation: popupIn .7s ease;
+}
+
+.heart {
+    font-size: 55px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.popup-eyebrow {
+    margin-top: 15px;
+
+    color: var(--gold);
+
+    font-size: 9px;
+    letter-spacing: .22em;
+}
+
+.popup-content h2 {
+    color: #f5d58c;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 500;
+
+    margin: 15px 0;
+}
+
+.popup-content p {
+    color: #e5dfd1;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#closePopup {
+    margin-top: 20px;
+    padding: 13px 25px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+
     .topbar {
         top: 20px;
     }
@@ -261,9 +417,18 @@ button:hover {
     button {
         padding: 10px 12px;
     }
+
+    .popup-content {
+        padding: 32px 20px;
+    }
+
+    .popup-content h2 {
+        font-size: 32px;
+    }
 }
 
-@media(max-height:620px) {
+@media(max-height: 620px) {
+
     .hero {
         top: 19%;
     }
@@ -271,77 +436,6 @@ button:hover {
     h1 {
         font-size: 62px;
     }
-
-    
-.love-popup {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(10px);
-}
-
-.love-popup.show {
-    display: flex;
-    animation: fadeIn .6s ease;
-}
-
-.popup-content {
-    width: min(420px, 100%);
-    padding: 40px 25px;
-    text-align: center;
-    border: 1px solid #e8c77a;
-    border-radius: 20px;
-    background: linear-gradient(145deg, #15243b, #080e1c);
-    box-shadow: 0 0 50px #e8c77a33;
-    animation: popupIn .7s ease;
-}
-
-.popup-content h2 {
-    color: #f5d58c;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 36px;
-    font-weight: 500;
-}
-
-.popup-content p {
-    color: #e5dfd1;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.heart {
-    font-size: 55px;
-    animation: heartbeat 1.2s infinite;
-}
-
-#closePopup {
-    margin-top: 20px;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes popupIn {
-    from {
-        opacity: 0;
-        transform: scale(.8);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-@keyframes heartbeat {
-    50% { transform: scale(1.2); }
-}
 
     .subtitle {
         margin: 15px 0;
