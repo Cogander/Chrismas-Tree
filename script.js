@@ -6,7 +6,7 @@ import {
 } from 'three/addons/controls/OrbitControls.js';
 
 // =====================================
-// BASIC SETUP
+// 1. BASIC SETUP
 // =====================================
 
 const mount = document.getElementById('scene');
@@ -22,7 +22,7 @@ scene.fog = new THREE.FogExp2(
 // CAMERA
 const camera = new THREE.PerspectiveCamera(
     42,
-    window.innerWidth / window.innerHeight,
+    mount.clientWidth / mount.clientHeight,
     0.1,
     100
 );
@@ -40,8 +40,8 @@ renderer.setPixelRatio(
 );
 
 renderer.setSize(
-    window.innerWidth,
-    window.innerHeight
+    mount.clientWidth,
+    mount.clientHeight
 );
 
 renderer.shadowMap.enabled = true;
@@ -73,7 +73,7 @@ controls.maxPolarAngle = Math.PI * 0.49;
 controls.target.set(0, 2.45, 0);
 
 // =====================================
-// LIGHTING
+// 2. LIGHTING
 // =====================================
 
 scene.add(
@@ -90,7 +90,6 @@ const mainLight = new THREE.DirectionalLight(
 );
 
 mainLight.position.set(-4, 9, 6);
-
 mainLight.castShadow = true;
 
 mainLight.shadow.mapSize.set(2048, 2048);
@@ -104,7 +103,6 @@ const blueLight = new THREE.PointLight(
 );
 
 blueLight.position.set(4, 4, 4);
-
 scene.add(blueLight);
 
 const warmLight = new THREE.PointLight(
@@ -114,11 +112,10 @@ const warmLight = new THREE.PointLight(
 );
 
 warmLight.position.set(-3, 3, -3);
-
 scene.add(warmLight);
 
 // =====================================
-// CHRISTMAS TREE
+// 3. CHRISTMAS TREE
 // =====================================
 
 const tree = new THREE.Group();
@@ -182,13 +179,12 @@ const trunk = new THREE.Mesh(
 );
 
 trunk.position.y = 0.25;
-
 trunk.castShadow = true;
 
 tree.add(trunk);
 
 // =====================================
-// CHRISTMAS LIGHTS
+// 4. CHRISTMAS LIGHTS
 // =====================================
 
 const bulbColors = [
@@ -200,7 +196,6 @@ const bulbColors = [
 ];
 
 const bulbs = [];
-
 const spiralPoints = [];
 
 const turns = 5.5;
@@ -278,7 +273,7 @@ const wire = new THREE.Mesh(
 tree.add(wire);
 
 // =====================================
-// CHRISTMAS STAR
+// 5. CHRISTMAS STAR
 // =====================================
 
 const starGroup = new THREE.Group();
@@ -339,7 +334,7 @@ starLight.position.set(0, 6.1, 0);
 tree.add(starLight);
 
 // =====================================
-// CHRISTMAS ORNAMENTS
+// 6. CHRISTMAS ORNAMENTS
 // =====================================
 
 for (let i = 0; i < 34; i++) {
@@ -384,7 +379,7 @@ for (let i = 0; i < 34; i++) {
 }
 
 // =====================================
-// CHRISTMAS GIFTS
+// 7. CHRISTMAS GIFTS
 // =====================================
 
 const giftColors = [
@@ -427,7 +422,6 @@ for (let i = 0; i < 5; i++) {
     );
 
     box.position.y = size * 0.39;
-
     box.castShadow = true;
 
     gift.add(box);
@@ -494,11 +488,8 @@ for (let i = 0; i < 5; i++) {
 }
 
 // =====================================
-// INVISIBLE CLICK AREA
+// 8. INVISIBLE CLICK AREA
 // =====================================
-
-// Area transparan yang menutupi seluruh pohon.
-// Tetap bisa dideteksi Raycaster meskipun tidak terlihat.
 
 const treeHitbox = new THREE.Mesh(
     new THREE.CylinderGeometry(
@@ -522,7 +513,7 @@ treeHitbox.position.y = 3.0;
 tree.add(treeHitbox);
 
 // =====================================
-// FUTURISTIC PLATFORM
+// 9. FUTURISTIC PLATFORM
 // =====================================
 
 const platform = new THREE.Group();
@@ -546,7 +537,6 @@ const disc = new THREE.Mesh(
 );
 
 disc.position.y = -0.1;
-
 disc.receiveShadow = true;
 
 platform.add(disc);
@@ -572,7 +562,6 @@ function createRing(radius, tube, color, y) {
     );
 
     ring.rotation.x = Math.PI / 2;
-
     ring.position.y = y;
 
     platform.add(ring);
@@ -617,7 +606,7 @@ for (let i = 0; i < 36; i++) {
 }
 
 // =====================================
-// GROUND
+// 10. GROUND
 // =====================================
 
 const ground = new THREE.Mesh(
@@ -638,7 +627,7 @@ ground.receiveShadow = true;
 scene.add(ground);
 
 // =====================================
-// BACKGROUND STARS
+// 11. BACKGROUND STARS
 // =====================================
 
 const starPositions = [];
@@ -682,7 +671,7 @@ const starField = new THREE.Points(
 scene.add(starField);
 
 // =====================================
-// FALLING SNOW
+// 12. FALLING SNOW
 // =====================================
 
 const snowCount = 700;
@@ -733,7 +722,7 @@ const snow = new THREE.Points(
 scene.add(snow);
 
 // =====================================
-// BUTTON CONTROLS
+// 13. BUTTON CONTROLS
 // =====================================
 
 let snowOn = true;
@@ -747,7 +736,7 @@ document.getElementById('toggleSnow')
         snow.visible = snowOn;
 
         this.textContent =
-            `❄ Salju: ${snowOn ? 'ON' : 'OFF'}`;
+            `Salju: ${snowOn ? 'ON' : 'OFF'}`;
     });
 
 document.getElementById('toggleSpin')
@@ -756,11 +745,11 @@ document.getElementById('toggleSpin')
         spinOn = !spinOn;
 
         this.textContent =
-            `⟳ Putaran: ${spinOn ? 'ON' : 'OFF'}`;
+            `Putaran: ${spinOn ? 'ON' : 'OFF'}`;
     });
 
 // =====================================
-// VIONA TREE CLICK SURPRISE
+// 14. VIONA TREE CLICK SURPRISE
 // =====================================
 
 const raycaster = new THREE.Raycaster();
@@ -769,7 +758,6 @@ const mouse = new THREE.Vector2();
 
 const lovePopup = document.getElementById('lovePopup');
 
-// Deteksi klik pada canvas
 renderer.domElement.addEventListener(
     'click',
     function(event) {
@@ -785,7 +773,6 @@ renderer.domElement.addEventListener(
 
         raycaster.setFromCamera(mouse, camera);
 
-        // Deteksi area pohon yang transparan
         const hits = raycaster.intersectObject(
             treeHitbox,
             false
@@ -799,7 +786,7 @@ renderer.domElement.addEventListener(
     }
 );
 
-// TUTUP POPUP
+// CLOSE POPUP
 document.getElementById('closePopup')
     .addEventListener('click', function() {
 
@@ -807,7 +794,7 @@ document.getElementById('closePopup')
 
     });
 
-// Klik area luar popup untuk menutup
+// CLICK OUTSIDE POPUP
 lovePopup.addEventListener('click', function(event) {
 
     if (event.target === lovePopup) {
@@ -817,7 +804,7 @@ lovePopup.addEventListener('click', function(event) {
     }
 });
 
-// Tombol ESC untuk menutup
+// ESC KEY
 window.addEventListener('keydown', function(event) {
 
     if (event.key === 'Escape') {
@@ -828,7 +815,7 @@ window.addEventListener('keydown', function(event) {
 });
 
 // =====================================
-// ANIMATION
+// 15. ANIMATION
 // =====================================
 
 const clock = new THREE.Clock();
@@ -899,11 +886,10 @@ function animate() {
     renderer.render(scene, camera);
 }
 
-// START ANIMATION
 animate();
 
 // =====================================
-// LOADING SCREEN
+// 16. LOADING SCREEN
 // =====================================
 
 loading.classList.add('done');
@@ -915,19 +901,32 @@ setTimeout(function() {
 }, 650);
 
 // =====================================
-// RESPONSIVE
+// 17. RESPONSIVE RESIZE
 // =====================================
 
-window.addEventListener('resize', function() {
+function resizeScene() {
 
-    camera.aspect =
-        window.innerWidth / window.innerHeight;
+    const width = mount.clientWidth;
+    const height = mount.clientHeight;
+
+    if (width === 0 || height === 0) return;
+
+    camera.aspect = width / height;
 
     camera.updateProjectionMatrix();
 
-    renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
-    );
+    renderer.setSize(width, height);
+
+}
+
+window.addEventListener('resize', resizeScene);
+
+// Detect changes to scene dimensions
+const resizeObserver = new ResizeObserver(function() {
+
+    resizeScene();
 
 });
+
+resizeObserver.observe(mount);
+
