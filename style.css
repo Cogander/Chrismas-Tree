@@ -272,6 +272,77 @@ button:hover {
         font-size: 62px;
     }
 
+    
+.love-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(10px);
+}
+
+.love-popup.show {
+    display: flex;
+    animation: fadeIn .6s ease;
+}
+
+.popup-content {
+    width: min(420px, 100%);
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid #e8c77a;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #15243b, #080e1c);
+    box-shadow: 0 0 50px #e8c77a33;
+    animation: popupIn .7s ease;
+}
+
+.popup-content h2 {
+    color: #f5d58c;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 500;
+}
+
+.popup-content p {
+    color: #e5dfd1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.heart {
+    font-size: 55px;
+    animation: heartbeat 1.2s infinite;
+}
+
+#closePopup {
+    margin-top: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
     .subtitle {
         margin: 15px 0;
     }
