@@ -735,3 +735,94 @@ document.getElementById('closePopup')
             .getElementById('lovePopup')
             .classList.remove('show');
     });
+
+
+// ===================================
+// VIONA CHRISTMAS TREE CLICK SURPRISE
+// ===================================
+
+// Buat area klik transparan yang menutupi pohon
+const treeHitbox = new THREE.Mesh(
+    new THREE.CylinderGeometry(
+        0.15, 2.3, 6.5, 32
+    ),
+    new THREE.MeshBasicMaterial({
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        side: THREE.DoubleSide
+    })
+);
+
+treeHitbox.position.y = 3.0;
+tree.add(treeHitbox);
+
+// Raycaster
+const clickRaycaster = new THREE.Raycaster();
+const clickMouse = new THREE.Vector2();
+
+let startX = 0;
+let startY = 0;
+let pointerDown = false;
+
+const canvas = renderer.domElement;
+
+// Catat posisi awal
+canvas.addEventListener('pointerdown', (event) => {
+    startX = event.clientX;
+    startY = event.clientY;
+    pointerDown = true;
+});
+
+// Deteksi ketika klik dilepaskan
+window.addEventListener('pointerup', (event) => {
+
+    if (!pointerDown) return;
+
+    pointerDown = false;
+
+    const distance = Math.hypot(
+        event.clientX - startX,
+        event.clientY - startY
+    );
+
+    // Abaikan jika kamera sedang diputar
+    if (distance > 8) return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    if (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+    ) return;
+
+    clickMouse.x =
+        ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+    clickMouse.y =
+        -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    clickRaycaster.setFromCamera(clickMouse, camera);
+
+    const hits = clickRaycaster.intersectObject(
+        treeHitbox,
+        false
+    );
+
+    if (hits.length > 0) {
+        document
+            .getElementById('lovePopup')
+            .classList.add('show');
+    }
+});
+
+// Tombol tutup
+document
+    .getElementById('closePopup')
+    .addEventListener('click', () => {
+        document
+            .getElementById('lovePopup')
+            .classList.remove('show');
+    });
