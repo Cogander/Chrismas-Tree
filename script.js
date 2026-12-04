@@ -27,7 +27,13 @@ const camera = new THREE.PerspectiveCamera(
     100
 );
 
-camera.position.set(7.8, 5.1, 11.8);
+const isMobile = window.innerWidth <= 700;
+
+if (isMobile) {
+    camera.position.set(0, 6.5, 17);
+} else {
+    camera.position.set(7.8, 5.1, 11.8);
+}
 
 // RENDERER
 const renderer = new THREE.WebGLRenderer({
@@ -66,7 +72,7 @@ controls.dampingFactor = 0.045;
 controls.enablePan = false;
 
 controls.minDistance = 7;
-controls.maxDistance = 19;
+controls.maxDistance = 22;
 
 controls.maxPolarAngle = Math.PI * 0.49;
 
@@ -122,7 +128,6 @@ const tree = new THREE.Group();
 
 scene.add(tree);
 
-// TREE MATERIALS
 const greenMaterials = [
     new THREE.MeshStandardMaterial({
         color: 0x0d542e,
@@ -520,7 +525,6 @@ const platform = new THREE.Group();
 
 scene.add(platform);
 
-// PLATFORM BASE
 const disc = new THREE.Mesh(
     new THREE.CylinderGeometry(
         2.7,
@@ -619,9 +623,7 @@ const ground = new THREE.Mesh(
 );
 
 ground.rotation.x = -Math.PI / 2;
-
 ground.position.y = -0.24;
-
 ground.receiveShadow = true;
 
 scene.add(ground);
@@ -911,17 +913,32 @@ function resizeScene() {
 
     if (width === 0 || height === 0) return;
 
+    const mobile = window.innerWidth <= 700;
+
     camera.aspect = width / height;
 
     camera.updateProjectionMatrix();
 
     renderer.setSize(width, height);
 
+    // Adjust camera for mobile
+    if (mobile) {
+
+        camera.position.set(0, 6.5, 17);
+
+    } else {
+
+        camera.position.set(7.8, 5.1, 11.8);
+
+    }
+
+    controls.target.set(0, 2.45, 0);
+    controls.update();
 }
 
 window.addEventListener('resize', resizeScene);
 
-// Detect changes to scene dimensions
+// OBSERVE SCENE SIZE
 const resizeObserver = new ResizeObserver(function() {
 
     resizeScene();
@@ -929,4 +946,3 @@ const resizeObserver = new ResizeObserver(function() {
 });
 
 resizeObserver.observe(mount);
-
