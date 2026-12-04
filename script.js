@@ -675,3 +675,63 @@ addEventListener('resize', () => {
 
     renderer.setSize(innerWidth, innerHeight);
 });
+
+
+// CHRISTMAS TREE CLICK SURPRISE
+
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+const canvas = renderer.domElement;
+
+let pointerStart = null;
+
+canvas.addEventListener('pointerdown', (event) => {
+    pointerStart = {
+        x: event.clientX,
+        y: event.clientY
+    };
+});
+
+canvas.addEventListener('pointerup', (event) => {
+
+    if (!pointerStart) return;
+
+    const moved = Math.hypot(
+        event.clientX - pointerStart.x,
+        event.clientY - pointerStart.y
+    );
+
+    pointerStart = null;
+
+    // Jangan aktifkan popup ketika kamera sedang diputar
+    if (moved > 6) return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    mouse.x = (
+        (event.clientX - rect.left) / rect.width
+    ) * 2 - 1;
+
+    mouse.y = -(
+        (event.clientY - rect.top) / rect.height
+    ) * 2 + 1;
+
+    raycaster.setFromCamera(mouse, camera);
+
+    const hits = raycaster.intersectObject(tree, true);
+
+    if (hits.length > 0) {
+        document
+            .getElementById('lovePopup')
+            .classList.add('show');
+    }
+});
+
+// TOMBOL TUTUP
+document.getElementById('closePopup')
+    .addEventListener('click', () => {
+        document
+            .getElementById('lovePopup')
+            .classList.remove('show');
+    });
